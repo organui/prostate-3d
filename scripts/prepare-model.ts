@@ -1,9 +1,10 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferGeometry, Float32BufferAttribute, Color } from 'three'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 // Two releases share one coordinate frame: BodyParts3D 3.0 STLs for most organs
 // (several times denser than the 4.3 meshes here) and 4.3 OBJs for the urethra
@@ -233,7 +234,7 @@ for (const { structure, positions, indices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/prostate.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D / Anatomography',
