@@ -53,8 +53,8 @@
   },
   "runtime": {
     "file": "prostate.glb",
-    "bytes": 1250112,
-    "sha256": "614b919eabe128d363511b52f8c8583f49876d62e0aec33d594afe2baee73c1b"
+    "bytes": 248812,
+    "sha256": "3c4a4a70712f81c611c89170ba3a55141b27f3e80efe6578ffda471e1a97fc0d"
   },
   "structures": [
     {
